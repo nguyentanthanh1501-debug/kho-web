@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Kho Web Của Anh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9eef2; --surface:#ffffff; --surface2:#f3f6f8;
+    --ink:#14212b; --muted:#5b6b78; --line:#d7e0e7;
+    --brand:#0b5563; --brand-ink:#ffffff; --brand-soft:#e0eef0;
+    --amber:#b45309; --amber-soft:#fef3c7;
+    --green:#14743c; --green-soft:#dcf2e3;
+    --grey:#64748b; --grey-soft:#e8edf1;
+    --shadow:0 1px 2px rgba(20,33,43,.06),0 4px 14px rgba(20,33,43,.05);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d151b; --surface:#16222b; --surface2:#1b2a35;
+      --ink:#e8f0f4; --muted:#9db0bd; --line:#2a3d49;
+      --brand:#2a9db3; --brand-ink:#06202a; --brand-soft:#14333d;
+      --amber:#fbbf24; --amber-soft:#3a2d10;
+      --green:#4ade80; --green-soft:#123324;
+      --grey:#a8b8c4; --grey-soft:#24333f;
+      --shadow:0 1px 2px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 14px 40px}
+
+  /* ---------- Header ---------- */
+  header{padding:22px 2px 14px}
+  h1{margin:0;font-size:clamp(26px,6vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .sub{margin:6px 0 0;color:var(--muted);font-size:14.5px;line-height:1.5}
+  .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .stat{
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:7px 13px;font-size:13px;font-weight:600;color:var(--muted);
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .stat b{color:var(--ink);font-size:14px}
+  .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .dot.g{background:var(--green)} .dot.a{background:var(--amber)} .dot.gr{background:var(--grey)}
+
+  /* ---------- Toolbar (sticky) ---------- */
+  .toolbar{
+    position:sticky;top:0;z-index:20;background:var(--bg);
+    padding:10px 0 10px;margin:0 -14px;padding-left:14px;padding-right:14px;
+  }
+  .search{position:relative}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--muted);pointer-events:none}
+  .search input{
+    width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;
+    background:var(--surface);color:var(--ink);font:inherit;font-size:16px;
+    padding:12px 44px 12px 42px;outline:none;
+  }
+  .search input:focus{border-color:var(--brand)}
+  .search input::placeholder{color:var(--muted)}
+  .search input::-webkit-search-cancel-button{display:none}
+  .clear{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    width:38px;height:38px;border:0;border-radius:9px;background:transparent;
+    color:var(--muted);font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center;
+  }
+  .clear.show{display:flex}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{
+    min-height:42px;padding:9px 15px;border-radius:999px;cursor:pointer;font:inherit;
+    font-size:13.5px;font-weight:600;border:1.5px solid var(--line);
+    background:var(--surface);color:var(--muted);
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .chip .n{font-size:12px;font-weight:700;background:var(--surface2);border-radius:999px;padding:1px 8px;color:var(--muted)}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+  .chip[aria-pressed="true"] .n{background:rgba(255,255,255,.22);color:inherit}
+  .count{margin:12px 2px 0;font-size:13.5px;color:var(--muted)}
+  .count b{color:var(--ink)}
+
+  /* ---------- Cards ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:980px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:15px;display:flex;flex-direction:column;gap:10px;
+  }
+  .card[hidden]{display:none}
+  .card-top{display:flex;gap:11px;align-items:flex-start}
+  .tile{
+    width:44px;height:44px;border-radius:11px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:17px;color:#fff;
+  }
+  .tile.ban{background:#c2410c}.tile.tour{background:#0e7490}.tile.win{background:#1d4ed8}
+  .card h2{margin:1px 0 3px;font-size:16px;font-weight:700;line-height:1.3}
+  .desc{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .group{
+    font-size:11.5px;font-weight:700;letter-spacing:.02em;
+    background:var(--brand-soft);color:var(--brand);
+    padding:4px 9px;border-radius:999px;
+  }
+  @media (prefers-color-scheme: dark){.group{color:#7dd3e0}}
+  .badge{
+    font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .badge.live{background:var(--green-soft);color:var(--green)}
+  .badge.pending{background:var(--amber-soft);color:var(--amber)}
+  .badge.nolink{background:var(--grey-soft);color:var(--grey)}
+  .note{margin:0;font-size:12.5px;line-height:1.5;color:var(--amber)}
+  .url{
+    margin:0;font-size:11.5px;color:var(--muted);word-break:break-all;line-height:1.45;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  .spacer{flex:1}
+  .open{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;border-radius:11px;text-decoration:none;
+    background:var(--brand);color:var(--brand-ink);
+    font-size:15px;font-weight:700;padding:12px 16px;
+  }
+  .open:active{opacity:.85}
+  .open svg{width:16px;height:16px;flex:none}
+  .open.disabled{background:var(--grey-soft);color:var(--grey);font-size:13.5px;font-weight:600;cursor:default}
+  .extras{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .extra{
+    display:flex;align-items:center;justify-content:center;min-height:42px;
+    border:1.5px solid var(--line);border-radius:10px;text-decoration:none;
+    color:var(--ink);font-size:13.5px;font-weight:600;background:var(--surface2);
+    padding:9px 8px;text-align:center;
+  }
+  .extra:active{opacity:.8}
+  .extras-label{margin:2px 0 -2px;font-size:12px;font-weight:600;color:var(--muted)}
+
+  .empty{
+    display:none;text-align:center;padding:44px 20px;color:var(--muted);
+    background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);margin-top:12px;
+  }
+  .empty.show{display:block}
+  .empty p{margin:0 0 14px;font-size:15px;line-height:1.55}
+  .empty button{
+    min-height:44px;padding:10px 20px;border-radius:10px;border:0;cursor:pointer;
+    background:var(--brand);color:var(--brand-ink);font:inherit;font-weight:700;font-size:14px;
+  }
+  footer{margin-top:26px;color:var(--muted);font-size:12.5px;line-height:1.6;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Kho Web Của Anh</h1>
+    <p class="sub">Tất cả web anh đã làm, gom một chỗ — bấm là mở.</p>
+    <div class="stats">
+      <span class="stat"><b>16</b> web</span>
+      <span class="stat"><span class="dot g"></span><b>10</b> đang chạy, mở được ngay</span>
+      <span class="stat"><span class="dot gr"></span><b>6</b> chưa có link công khai (trong đó 2 chưa đưa GitHub)</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="q" type="search" placeholder="Tìm web… (gõ không dấu cũng được)" aria-label="Tìm web" autocomplete="off">
+      <button class="clear" id="clear" type="button" aria-label="Xóa tìm kiếm">✕</button>
+    </div>
+    <div class="filters" role="group" aria-label="Lọc theo nhóm">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">Tất cả <span class="n">16</span></button>
+      <button class="chip" type="button" data-filter="ban-hang" aria-pressed="false">Bán hàng - Affiliate <span class="n">7</span></button>
+      <button class="chip" type="button" data-filter="tour" aria-pressed="false">Tour - Dịch vụ <span class="n">2</span></button>
+      <button class="chip" type="button" data-filter="wincommerce" aria-pressed="false">Công việc WinCommerce <span class="n">7</span></button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <div class="empty" id="empty">
+    <p>Không thấy web nào khớp.<br>Thử gõ ngắn hơn, hoặc xem lại tất cả.</p>
+    <button type="button" id="reset">Xem tất cả 16 web</button>
+  </div>
+
+  <footer>Web chưa có link công khai là bản đang ở trong Muse — khi nào đưa lên GitHub / duyệt chia sẻ thì link sẽ hiện ở đây.</footer>
+</div>
+
+<script>
+var GROUPS = {
+  "ban-hang":    { label: "Bán hàng - Affiliate", tile: "ban" },
+  "tour":        { label: "Tour - Dịch vụ",       tile: "tour" },
+  "wincommerce": { label: "Công việc WinCommerce", tile: "win" }
+};
+var STATUS = {
+  live:    { label: "Đang chạy",               cls: "live" },
+  pending: { label: "Chưa đưa GitHub",         cls: "pending" },
+  nolink:  { label: "Chưa có link công khai",  cls: "nolink" }
+};
+
+var SITES = [
+  { name:"Web Cocoon Vietnam Chính Hãng", group:"ban-hang", status:"live",
+    desc:"108 sản phẩm Cocoon, ảnh thật, giá, nút mua Shopee.",
+    url:"https://nguyentanthanh1501-debug.github.io/cocoon/", host:"GitHub Pages" },
+  { name:"Web Phụ kiện xe điện VinFast", group:"ban-hang", status:"live",
+    desc:"476 sản phẩm phụ kiện ô tô + xe máy điện VinFast.",
+    url:"https://nguyentanthanh1501-debug.github.io/phu-kien-vinfast/", host:"GitHub Pages" },
+  { name:"Web Khuyến mãi Shopee tháng 12", group:"ban-hang", status:"pending",
+    desc:"7.823 deal/voucher tháng 12.",
+    url:null },
+  { name:"Web Áo đồng phục WinMart+", group:"ban-hang", status:"pending",
+    desc:"9 sản phẩm áo/bảng tên WinMart+.",
+    url:null },
+  { name:"Web Voucher Highlands", group:"ban-hang", status:"live",
+    desc:"Voucher đồ uống Highlands, cập nhật deal.",
+    url:"https://nguyentanthanh1501-debug.github.io/voucher-highlands/" },
+  { name:"Web Hoàn Tiền Shopee", group:"ban-hang", status:"live",
+    desc:"Đổi link nhận hoàn tiền mua sắm.",
+    url:"https://web-hoan-tien-production.up.railway.app" },
+  { name:"Nhóm Telegram hoàn tiền", group:"ban-hang", status:"live",
+    desc:"Nhóm công khai nhận link hoàn tiền.",
+    url:"https://t.me/+fdAdAMOrDDY2N2E1" },
+
+  { name:"Web Book Tour", group:"tour", status:"live",
+    desc:"Nam Cát Tiên, Đà Lạt, Hàn Quốc, Sa Đéc, Trung Quốc, Nhật Bản…",
+    url:"https://muse.ai/s/book-tour-nam-cat-tien-cxl6xixkagxmx06e/BnywOkLmg2ZGKIoDZMDK3iZ7OUf6ROERBLSaWghXCLE",
+    note:"Link công khai bản đã duyệt — bản mới nhất cần duyệt chia sẻ lại mới thấy." },
+  { name:"Thiệp Mời Nét", group:"tour", status:"live",
+    desc:"Thiệp mời online cưới / sinh nhật / tốt nghiệp / sự kiện.",
+    url:"https://claude.ai/artifact/Nz2m896W9nxWniqGBDrQHZ" },
+
+  { name:"Form đăng ký đồng phục HUB", group:"wincommerce", status:"live",
+    desc:"Đăng ký đồng phục cho HUB.",
+    url:"https://nguyentanthanh1501-debug.github.io/form-dk-dong-phuc-hub/",
+    extras:[
+      { label:"Theo dõi", url:"https://nguyentanthanh1501-debug.github.io/form-dk-dong-phuc-hub/theo-doi.html" },
+      { label:"Tồn kho",  url:"https://nguyentanthanh1501-debug.github.io/form-dk-dong-phuc-hub/ton-kho.html" },
+      { label:"Cấp phát", url:"https://nguyentanthanh1501-debug.github.io/form-dk-dong-phuc-hub/cap-phat.html" },
+      { label:"Nhận áo",  url:"https://nguyentanthanh1501-debug.github.io/form-dk-dong-phuc-hub/nhan-ao.html" }
+    ] },
+  { name:"Form Đề nghị thanh toán", group:"wincommerce", status:"live",
+    desc:"Form ĐNTT xuất PDF.",
+    url:"https://is.gd/y9AgIF" },
+  { name:"Form vận chuyển mPlaza", group:"wincommerce", status:"live",
+    desc:"Đăng ký vận chuyển ra/vào tòa nhà mPlaza Tầng 3/12.",
+    url:"https://is.gd/lNPNXf" },
+  { name:"Web Quản lý Đồng phục", group:"wincommerce", status:"nolink",
+    desc:"Quản lý HUB / cửa hàng / nhân viên đồng phục.",
+    url:null },
+  { name:"Sơ đồ chỗ ngồi WinCommerce", group:"wincommerce", status:"nolink",
+    desc:"Layout chỗ ngồi văn phòng.",
+    url:null },
+  { name:"Form đánh giá thành tích", group:"wincommerce", status:"nolink",
+    desc:"Đánh giá KPI WHAT/HOW 2026.",
+    url:null },
+  { name:"Bản đồ hành trình YEP", group:"wincommerce", status:"nolink",
+    desc:"Lịch trình đoàn YEP theo tỉnh/xe.",
+    url:null }
+];
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function initial(name){
+  var clean = name.replace(/^(Web|Form|Nhóm|Sơ đồ|Bản đồ)\s+/i,"");
+  return esc(clean.charAt(0).toUpperCase());
+}
+var EXT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+
+var grid = document.getElementById("grid");
+grid.innerHTML = SITES.map(function(s, i){
+  var g = GROUPS[s.group], st = STATUS[s.status];
+  var badgeLabel = st.label + (s.host ? " · " + s.host : "");
+  var html = '<article class="card" data-index="' + i + '">'
+    + '<div class="card-top">'
+    +   '<div class="tile ' + g.tile + '" aria-hidden="true">' + initial(s.name) + '</div>'
+    +   '<div><h2>' + esc(s.name) + '</h2><p class="desc">' + esc(s.desc) + '</p></div>'
+    + '</div>'
+    + '<div class="meta"><span class="group">' + esc(g.label) + '</span>'
+    +   '<span class="badge ' + st.cls + '">' + esc(badgeLabel) + '</span></div>';
+  if (s.note) html += '<p class="note">' + esc(s.note) + '</p>';
+  if (s.url){
+    var shown = s.url.replace(/^https:\/\//,"").replace(/\/$/,"");
+    if (shown.length > 52) shown = shown.slice(0, 52) + "…";
+    html += '<p class="url">' + esc(shown) + '</p>';
+  }
+  html += '<div class="spacer"></div>';
+  if (s.url){
+    html += '<a class="open" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">Mở web ' + EXT_ICON + '</a>';
+  } else {
+    html += '<span class="open disabled" aria-disabled="true">Chưa có link công khai</span>';
+  }
+  if (s.extras){
+    html += '<p class="extras-label">Trang phụ của form này:</p><div class="extras">'
+      + s.extras.map(function(e){
+          return '<a class="extra" href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + esc(e.label) + '</a>';
+        }).join("")
+      + '</div>';
+  }
+  return html + '</article>';
+}).join("");
+
+/* ---------- Search + filter ---------- */
+function fold(str){
+  return String(str).toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/đ/g,"d").replace(/Đ/g,"d");
+}
+var searchText = SITES.map(function(s){
+  return fold(s.name + " " + s.desc + " " + GROUPS[s.group].label + " " + STATUS[s.status].label);
+});
+var cards = Array.prototype.slice.call(grid.children);
+var input = document.getElementById("q");
+var clearBtn = document.getElementById("clear");
+var countEl = document.getElementById("count");
+var emptyEl = document.getElementById("empty");
+var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+var activeFilter = "all";
+
+function apply(){
+  var q = fold(input.value.trim());
+  var terms = q ? q.split(/\s+/) : [];
+  var shown = 0;
+  SITES.forEach(function(s, i){
+    var okGroup = activeFilter === "all" || s.group === activeFilter;
+    var okSearch = terms.every(function(t){ return searchText[i].indexOf(t) !== -1; });
+    var show = okGroup && okSearch;
+    cards[i].hidden = !show;
+    if (show) shown++;
+  });
+  clearBtn.classList.toggle("show", input.value.length > 0);
+  emptyEl.classList.toggle("show", shown === 0);
+  grid.style.display = shown === 0 ? "none" : "";
+  var scope = activeFilter === "all" ? "" : " trong nhóm " + GROUPS[activeFilter].label;
+  countEl.innerHTML = "Đang hiển thị <b>" + shown + "</b> / " + SITES.length + " web" + esc(scope)
+    + (q ? ' khớp với “' + esc(input.value.trim()) + '”' : "");
+}
+input.addEventListener("input", apply);
+clearBtn.addEventListener("click", function(){ input.value = ""; apply(); input.focus(); });
+chips.forEach(function(chip){
+  chip.addEventListener("click", function(){
+    activeFilter = chip.getAttribute("data-filter");
+    chips.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+    apply();
+  });
+});
+document.getElementById("reset").addEventListener("click", function(){
+  input.value = "";
+  activeFilter = "all";
+  chips.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-filter") === "all" ? "true" : "false"); });
+  apply();
+});
+apply();
+</script>
+</body>
+</html>
